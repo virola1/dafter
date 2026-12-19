@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e293b"><title>دفتر المقاول</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--n:#0f172a;--g:#059669;--a:#d97706;--r:#dc2626;--bg:#eef2f7;--cd:#fff;--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ip:#f8fafc}
+:root[data-th=dark]{--n:#1e2c45;--bg:#0b1220;--cd:#162033;--bd:#26334a;--tx:#e5edf8;--mu:#93a4bf;--ip:#0f192b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;overscroll-behavior-y:contain}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:92px}
+header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-radius:0 0 20px 20px;box-shadow:0 4px 16px #0003}
+h1{font-size:17px;margin:0}main{padding:12px;display:grid;gap:10px}
+.fd>*{animation:f .22s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:12px;box-shadow:0 1px 3px #0000000d}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.r{display:flex;align-items:center;justify-content:space-between;gap:8px}
+input,select{width:100%;height:46px;padding:0 12px;border:1px solid var(--bd);border-radius:14px;background:var(--ip);font:inherit;font-size:16px;font-weight:700;color:var(--tx)}
+button,.bl{font:inherit;font-weight:800;border:1px solid var(--bd);background:var(--ip);color:var(--tx);border-radius:14px;min-height:46px;padding:0 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .08s}
+button:active{transform:scale(.95)}
+.p{background:var(--g);color:#fff;border-color:var(--g)}.d{background:var(--n);color:#fff;border-color:var(--n)}.am{background:var(--a);color:#fff;border-color:var(--a)}.on{background:#fffbeb;border:2px solid var(--a);color:#78350f}
+small{font-size:11px;color:var(--mu);font-weight:700}.big{font-size:18px}.neg{color:var(--r)}.pos{color:#047857}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:var(--cd);border-top:1px solid var(--bd);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 16px #0001}
+nav button{border:0;background:none;min-height:52px;font-size:11px;color:var(--mu);flex-direction:column;gap:2px}nav .a{color:var(--g);background:#05966922}
+.mo{position:fixed;inset:0;background:#0f172acc;z-index:9;display:flex;align-items:flex-end;justify-content:center}.mo[hidden]{display:none}
+.sh{background:var(--cd);color:var(--tx);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px calc(16px) calc(16px + env(safe-area-inset-bottom))}
+#t{position:fixed;top:72px;left:50%;transform:translateX(-50%);width:92%;max-width:440px;z-index:20;pointer-events:none}
+.ts{background:var(--n);color:#fff;padding:10px 14px;border-radius:14px;margin-bottom:6px;font-weight:800;font-size:13px;box-shadow:0 6px 20px #0004}.ts.e{background:var(--r)}
+[data-th=dark] [style*="#fffbeb"],[data-th=dark] [style*="#f8fafc"],[data-th=dark] [style*="#ecfdf5"]{background:#243049!important;color:var(--tx)}
+[data-th=dark] .on{background:#3a2e12;color:#fcd34d}[data-th=dark] .pos{color:#34d399}
+</style></head><body>
+<div id="app"><header><div><h1>🏗️ دفتر المقاول</h1><small id="ss" style="color:#cbd5e1"></small></div><span class="r" style="gap:8px"><button id="th" onclick="theme()" style="min-height:34px;padding:0 10px;background:#ffffff22;border:0;color:#fff">🌙</button><span id="hu"></span></span></header><main id="v"></main></div>
+<nav id="nav"></nav><div id="m" class="mo" hidden onclick="cm()"></div><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const money=n=>(Math.round(n*100)/100).toLocaleString('ar-EG')+' ج.م';
+const hash=s=>{let a=3735928559,b=1103547991;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const toast=(m,e)=>{const d=document.createElement('div');d.className='ts'+(e?' e':'');d.textContent=m;$('#t').replaceChildren(d);setTimeout(()=>d.remove(),2600)};
+const empty=m=>`<div class="c" style="text-align:center;color:#94a3b8;font-weight:700">${m}</div>`;
+const opts=(l,s)=>l.map(x=>`<option value="${x.id}" ${x.id===s?'selected':''}>${esc(x.name)}</option>`).join('');
+const val=i=>$('#'+i).value.trim();
+
+// ---------- قاعدة البيانات (IndexedDB) ----------
+let db,me,D=Object.create(null);
+const TY=['user','worker','project','cat','att','exp'];
+const open=()=>new Promise((ok,no)=>{const q=indexedDB.open('contractor',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onerror=()=>no(q.error);q.onsuccess=()=>{db=q.result;db.transaction('r').objectStore('r').getAll().onsuccess=e=>{e.target.result.forEach(r=>D[r.id]=r);ok()}}});
+const put=(rs,fs)=>{rs.forEach(r=>D[r.id]=r);const s=db.transaction('r','readwrite').objectStore('r');rs.forEach(r=>s.put(r));if(!fs){const q=new Set(dq());rs.forEach(r=>q.add(r.id));localStorage.dq=JSON.stringify([...q]);kick()}};
+const all=t=>Object.values(D).filter(r=>r.t===t&&!r.d).sort((a,b)=>(a.c||a.u)-(b.c||b.u)||(a.id<b.id?-1:1));
+const mk=(t,o,id,defer)=>{const r={id:id||t[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,c:D[id]?.c||Date.now(),...o,u:Date.now(),by:me?.id};defer||put([r]);return r};
+const upd=(r,o)=>{put([Object.assign(r,o,{u:Date.now(),by:me?.id})])};
+const del=r=>upd(r,{d:1});
+
+// ---------- الحالة ----------
+const S={tab:'att',date:today(),pid:'',att:{},q:'',mode:'SINGLE',cat:'',sel:new Set(),w:'',amt:'',note:'',sp:'',xd:'',xp:'',lu:''};
+const TABS=[['att','📋','اليومية'],['exp','💸','سلف وبنود'],['set','👥','التصفية'],['prj','🏗️','الشغلانات',1],['cfg','⚙️','الإعدادات']];
+const wage=a=>a.days*a.rate+(a.bonus||0);
+function sum(wid,pid){const A=all('att').filter(a=>a.wid===wid&&(!pid||a.pid===pid)),E=[];
+ all('exp').forEach(e=>{if(pid&&e.pid!==pid)return;const s=e.splits.find(x=>x.w===wid);if(s)E.push({e,share:s.s})});
+ const earned=A.reduce((t,a)=>t+wage(a),0),ded=E.reduce((t,x)=>t+x.share,0);
+ return{A,E,days:A.reduce((t,a)=>t+a.days,0),earned,ded,net:Math.round((earned-ded)*100)/100}}
+const split=(t,ids)=>{const c=Math.round(t*100),n=ids.length,q=Math.floor(c/(n||1)),r=c-q*n;return ids.map((w,i)=>({w,s:(q+(i<r?1:0))/100}))};
+const tgt=()=>{const W=all('worker').filter(w=>w.on).map(w=>w.id);return S.mode==='SINGLE'?[S.w]:S.mode==='ALL'?W:S.mode==='SELECTED'?W.filter(i=>S.sel.has(i)):[]};
+
+// ---------- الدخول والحسابات ----------
+function login(){const U=all('user');$('#nav').innerHTML='';
+ const imp=`<label class="bl">📥 استيراد ملف مزامنة من جهاز تاني<input type="file" accept=".json,application/json" hidden onchange="imp(this.files[0]);this.value=''"></label><button onclick="pasteLink()">☁️ لصق كود الربط (مزامنة أونلاين)</button>`;
+ $('#v').innerHTML=U.length?`<div class="c" style="display:grid;gap:8px"><b>تسجيل الدخول</b><select id="lu">${U.map(u=>`<option value="${u.id}">${esc(u.name)}${u.admin?' (مدير)':''}</option>`).join('')}</select><input id="lp" data-e="doLogin" type="password" inputmode="numeric" placeholder="الرقم السري"><button class="p" onclick="doLogin()">دخول</button>${imp}</div>`
+ :`<div class="c" style="display:grid;gap:8px"><b>أول استخدام: أنشئ حساب المدير</b><small>لو في جهاز تاني فيه البيانات، استورد ملف المزامنة بدل ما تنشئ حساب جديد.</small><input id="sn" placeholder="الاسم"><input id="sp" data-e="setup" type="password" inputmode="numeric" placeholder="رقم سري (4 أرقام أو أكتر)"><button class="p" onclick="setup()">إنشاء الحساب</button>${imp}</div>`}
+function doLogin(){const u=D[$('#lu').value];if(u&&u.pin===hash($('#lp').value)){localStorage.me=u.id;S.tab='att';attLoad();render()}else toast('الرقم السري غلط',1)}
+function setup(){const n=val('sn'),p=$('#sp').value;if(!n||p.length<4)return toast('اكتب الاسم ورقم سري 4 أرقام على الأقل',1);
+ const u=mk('user',{name:n,pin:hash(p),admin:1});me=u;
+ ['💵 سلفة نقدية','🥪 فطار / شاي','🧆 فطار جماعي','🚐 مواصلات','🛠️ عدة / خامات','🚚 نقل / مشال','🚬 سجاير / مشروبات','⚙️ إيجار معدة'].forEach((x,i)=>mk('cat',{name:x},'cat_'+i));
+ localStorage.me=u.id;render()}
+const out=()=>{delete localStorage.me;me=null;render()};
+function chPin(){const p=prompt('الرقم السري الجديد (4 أرقام على الأقل)');if(p&&p.length>=4){upd(me,{pin:hash(p)});toast('تم تغيير الرقم السري ✓')}}
+
+// ---------- الرسم ----------
+function render(){me=D[localStorage.me];badge();$('#hu').innerHTML=me&&!me.d?`${esc(me.name)} <button onclick="out()" style="min-height:30px;font-size:11px;display:inline-flex">خروج</button>`:'';
+ if(!me||me.d)return login();
+ const T=TABS.filter(t=>!t[3]||me.admin);if(!T.find(t=>t[0]===S.tab))S.tab='att';
+ $('#nav').innerHTML=T.map(t=>`<button class="${t[0]===S.tab?'a':''}" onclick="go('${t[0]}')"><span style="font-size:18px">${t[1]}</span>${t[2]}</button>`).join('');
+ $('#v').innerHTML=({att:vAtt,exp:vExp,set:vSet,prj:vPrj,cfg:vCfg})[S.tab]();
+ if(S.tab==='att')sumBar();if(S.tab==='exp')prev()}
+const go=t=>{keep();S.tab=t;if(t==='att')attLoad();render();scrollTo(0,0);const v=$('#v');v.classList.remove('fd');void v.offsetWidth;v.classList.add('fd')};
+const cm=()=>{$('#m').hidden=true};
+
+// ---------- اليومية ----------
+function attLoad(){S.att={};if(!S.pid)return;all('worker').filter(w=>w.on).forEach(w=>{const x=D[`a_${S.date}_${S.pid}_${w.id}`];S.att[w.id]=x&&!x.d?{d:x.days,b:x.bonus||0,r:x.rate,by:x.by}:{d:0,b:0,r:w.rate}})}
+const reAtt=()=>{attLoad();$('#al').innerHTML=attList();sumBar()};
+function attList(){const q=S.q.trim();return all('worker').filter(w=>w.on&&(w.name+' '+w.role).includes(q)).map(w=>{const x=S.att[w.id]||(S.att[w.id]={d:0,b:0,r:w.rate}),on=x.d>0;
+ return `<div class="c" style="${on?'border-color:#34d399':''}"><div class="r"><div><b>${esc(w.name)}</b><br><small>${esc(w.role)} • ${x.r} ج.م${x.by&&D[x.by]?' • سجّله '+esc(D[x.by].name):''}</small></div><b class="${on?'pos':''}">${money(x.d*x.r+x.b)}</b></div>
+ <div class="g4" style="margin-top:8px">${[[1,'يوم'],[.5,'نص'],[1.5,'سهرة'],[0,'غياب']].map(([v,l])=>`<button class="${x.d===v?(v?'p':'d'):''}" onclick="setD('${w.id}',${v})">${l}</button>`).join('')}</div>
+ ${on?`<div class="r" style="margin-top:8px"><small>🎁 إضافي / مكافأة</small><input style="width:110px" type="number" inputmode="decimal" value="${x.b||''}" placeholder="0" onchange="S.att['${w.id}'].b=Math.max(0,+this.value||0);sumBar()"></div>`:''}</div>`}).join('')||empty('لا يوجد عمال مطابقون')}
+function vAtt(){const P=all('project');if(!P.length||!all('worker').some(w=>w.on))return empty('ابدأ من ⚙️ الإعدادات: أضف شغلانة وعمال');
+ if(!P.find(p=>p.id===S.pid)){S.pid=P[0].id;attLoad()}
+ return `<div class="c"><div class="g2"><div><small>📅 التاريخ</small><input type="date" value="${S.date}" onchange="S.date=this.value||today();reAtt()"></div><div><small>🏗️ الشغلانة</small><select onchange="S.pid=this.value;reAtt()">${opts(P,S.pid)}</select></div></div>
+ <div style="background:var(--n);color:#fff;border-radius:12px;padding:10px;margin-top:8px;font-weight:800;font-size:13px" id="sb"></div>
+ <div class="g3" style="margin-top:8px"><button onclick="allD(1)">✓ تحضير الكل</button><button onclick="allD(0)">تصفير الكل</button><button onclick="go('exp')">💸 سلفة</button></div></div>
+ <input placeholder="🔍 ابحث بالاسم أو المهنة" value="${esc(S.q)}" oninput="S.q=this.value;$('#al').innerHTML=attList()">
+ <div id="al" style="display:grid;gap:8px">${attList()}</div><button class="p" style="min-height:52px;position:sticky;bottom:84px;z-index:4;box-shadow:0 8px 20px #05966955" onclick="saveAtt()">✅ حفظ يومية الشغلانة</button>`}
+function sumBar(){const v=Object.values(S.att),n=v.filter(x=>x.d>0);const e=$('#sb');if(e)e.innerHTML=`${n.length} عامل (${n.reduce((t,x)=>t+x.d,0)} يوم) — الإجمالي: ${money(v.reduce((t,x)=>t+x.d*x.r+x.b,0))}`}
+const setD=(id,v)=>{S.att[id].d=v;if(!v)S.att[id].b=0;$('#al').innerHTML=attList();sumBar()};
+const allD=v=>{Object.values(S.att).forEach(x=>{x.d=v;if(!v)x.b=0});$('#al').innerHTML=attList();sumBar()};
+function saveAtt(){let n=0;const rs=[];Object.entries(S.att).forEach(([wid,x])=>{const id=`a_${S.date}_${S.pid}_${wid}`,old=D[id];
+ if(x.d>0||x.b>0){rs.push(mk('att',{date:S.date,pid:S.pid,wid,days:x.d,bonus:x.b,rate:x.r},id,1));n++}else if(old&&!old.d)rs.push(Object.assign(old,{d:1,u:Date.now(),by:me?.id}))});if(rs.length)put(rs);reAtt();toast(`✅ تم حفظ يومية ${n} عامل`)}
+
+// ---------- سلف وبنود ----------
+const keep=()=>{const g=i=>$('#'+i);if(S.tab==='exp'&&g('xa')){S.xd=g('xd').value||today();S.xp=g('xp').value;S.amt=g('xa').value;S.note=g('xn').value;if(g('xw'))S.w=g('xw').value}};
+const qa=v=>{const e=$('#xa');e.value=(+e.value||0)+v;prev()};
+function prev(){const e=$('#xa');if(!e)return;const t=+e.value||0,n=tgt().length;S.amt=e.value;
+ $('#pv').textContent={SINGLE:'خصم كامل من العامل',ALL:`بالتساوي على ${n} عامل — نصيب الفرد`,SELECTED:n?`على ${n} عمال — نصيب الفرد`:'⚠️ اختر عامل واحد على الأقل',GENERAL:'يُضاف لتكلفة الشغلانة فقط (لا يُخصم)'}[S.mode];
+ $('#pb').textContent=money(S.mode==='GENERAL'||S.mode==='SINGLE'?t:n?t/n:0)}
+const tg=i=>{keep();S.sel.has(i)?S.sel.delete(i):S.sel.add(i);render()};
+const selAll=v=>{keep();S.sel=new Set(v?all('worker').filter(w=>w.on).map(w=>w.id):[]);render()};
+function selPresent(){keep();const p=all('att').filter(a=>a.date===S.xd&&a.pid===S.xp&&a.days>0);if(!p.length)return toast('مفيش حضور مسجل للتاريخ والشغلانة دول',1);S.sel=new Set(p.map(a=>a.wid));render()}
+function newCat(){const n=(prompt('اسم البند الجديد')||'').trim();if(!n)return;keep();const f=catName(n),x=all('cat').find(c=>c.name===f||c.name===n);S.cat=x?x.id:mk('cat',{name:f}).id;render()}
+function addExp(){keep();const t=+S.amt;if(!(t>0))return toast('اكتب مبلغ صحيح',1);const ids=tgt();if(S.mode!=='GENERAL'&&!ids.length)return toast('اختر العمال أولاً',1);
+ mk('exp',{date:S.xd,pid:S.xp,cat:D[S.cat]?.name||'بند',total:t,mode:S.mode,splits:split(t,ids),note:S.note.trim()});S.amt='';S.note='';toast('✅ تم التسجيل');render()}
+function delExp(id){if(confirm('حذف الحركة دي؟')){del(D[id]);render()}}
+function expRow(e){const sp=e.splits,gen=!sp.length,who=gen?'مصروف على الشغلانة':e.mode==='SINGLE'?(D[sp[0].w]?.name||'عامل'):`موزع على ${sp.length} عمال`;
+ return `<div class="c r"><div style="min-width:0"><b style="font-size:13px">${esc(who)}</b> <small>${esc(e.cat)}</small><br><small>${e.date} • ${esc(D[e.pid]?.name||'')}${e.note?' • '+esc(e.note):''} • ${esc(D[e.by]?.name||'')}</small></div>
+ <div class="r"><div style="text-align:left"><b class="${gen?'':'neg'}">${money(e.total)}</b><br><small>${gen?'لا يُخصم':sp.length>1?'نصيب الفرد '+money(sp[0].s):'خصم كامل'}</small></div>${me.admin||e.by===me.id?`<button onclick="ee('${e.id}')" style="min-width:40px;padding:0">✏️</button><button onclick="delExp('${e.id}')" style="min-width:40px;padding:0">🗑️</button>`:''}</div></div>`}
+function vExp(){const P=all('project'),W=all('worker').filter(w=>w.on),C=all('cat');if(!P.length||!W.length)return empty('ابدأ من ⚙️ الإعدادات: أضف شغلانة وعمال');
+ S.xd=S.xd||today();if(!P.find(p=>p.id===S.xp))S.xp=P[0].id;if(!C.find(c=>c.id===S.cat))S.cat=C[0]?.id;if(!W.find(w=>w.id===S.w))S.w=W[0].id;
+ const M=[['SINGLE','👷 عامل واحد'],['ALL','👥 بالتساوي على الكل'],['SELECTED','☑️ عمال محددين'],['GENERAL','🏗️ على الشغلانة (لا يُخصم)']];
+ const H=all('exp').sort((a,b)=>b.date.localeCompare(a.date)||b.u-a.u).slice(0,40);
+ return `<div class="c" style="display:grid;gap:8px"><div class="r"><b>💸 تسجيل سلفة / مصروف</b><span class="r" style="gap:6px"><button class="d" style="min-height:34px;font-size:12px" onclick="newCat()">+ بند</button>${me.admin?`<button style="min-height:34px;font-size:12px" onclick="go('cfg')">✏️ تعديل البنود</button>`:''}</span></div>
+ <div class="g2"><input type="date" id="xd" value="${S.xd}"><select id="xp">${opts(P,S.xp)}</select></div>
+ <div class="g3">${C.map(c=>`<button class="${c.id===S.cat?'on':''}" style="font-size:11px" onclick="keep();S.cat='${c.id}';render()">${esc(c.name)}</button>`).join('')}</div>
+ <div class="g2"><input id="xa" data-e="addExp" type="number" inputmode="decimal" placeholder="المبلغ" value="${S.amt}" oninput="prev()"><input id="xn" placeholder="ملاحظة (اختياري)" value="${esc(S.note)}"></div>
+ <div class="g4">${[50,100,200,500].map(v=>`<button onclick="qa(${v})">+${v}</button>`).join('')}</div>
+ <div class="g2">${M.map(m=>`<button class="${S.mode===m[0]?'on':''}" onclick="keep();S.mode='${m[0]}';render()">${m[1]}</button>`).join('')}</div>
+ ${S.mode==='SINGLE'?`<select id="xw" onchange="S.w=this.value;prev()">${W.map(w=>`<option value="${w.id}" ${w.id===S.w?'selected':''}>${esc(w.name)} (${esc(w.role)})</option>`).join('')}</select>`:''}
+ ${S.mode==='SELECTED'?`<div class="g2" style="max-height:190px;overflow:auto">${W.map(w=>`<button class="${S.sel.has(w.id)?'on':''}" style="font-size:12px" onclick="tg('${w.id}')">${S.sel.has(w.id)?'☑':'☐'} ${esc(w.name)}</button>`).join('')}</div><div class="g3"><button onclick="selPresent()">حاضرين</button><button onclick="selAll(1)">الكل</button><button onclick="selAll(0)">إلغاء</button></div>`:''}
+ <div class="r" style="background:#fffbeb;border-radius:12px;padding:10px"><small id="pv"></small><b id="pb"></b></div><button class="am" onclick="addExp()">+ حفظ الحركة</button></div>
+ <small>آخر الحركات (${H.length})</small>${H.map(expRow).join('')||empty('لا توجد حركات')}`}
+
+// ---------- التصفية ----------
+function vSet(){const P=all('project');const rows=all('worker').map(w=>({w,s:sum(w.id,S.sp)})).filter(x=>x.s.A.length||x.s.E.length||(x.w.on&&!S.sp));
+ const T=rows.reduce((t,x)=>({e:t.e+x.s.earned,d:t.d+x.s.ded,n:t.n+x.s.net}),{e:0,d:0,n:0});
+ return `<div class="c"><small>🔍 حسب الشغلانة</small><select onchange="S.sp=this.value;render()"><option value="">📊 كل الشغلانات</option>${opts(P,S.sp)}</select></div>
+ <div class="g3" style="text-align:center"><div class="c"><small>الأجور</small><br><b style="font-size:13px">${money(T.e)}</b></div><div class="c"><small>سلف وخصومات</small><br><b style="font-size:13px;color:var(--a)">${money(T.d)}</b></div><div class="c" style="background:var(--n);color:#fff"><small style="color:#cbd5e1">الصافي</small><br><b style="font-size:13px">${money(T.n)}</b></div></div>
+ ${rows.map(({w,s})=>`<div class="c" onclick="wm('${w.id}')"><div class="r"><div><b>${esc(w.name)}</b><br><small>${esc(w.role)} • ${s.days} يوم${w.on?'':' • موقوف'}</small></div><div style="text-align:left"><small>${s.net>0?'له باقي':s.net<0?'عليه سلف':'خالص'}</small><br><b class="big ${s.net<0?'neg':'pos'}">${money(s.net)}</b></div></div></div>`).join('')||empty('لا توجد حركات بعد')}`}
+function wm(id){const w=D[id],s=sum(id,S.sp);S.mw=id;
+ const ev=[...s.A.map(a=>({d:a.date,p:a.pid,t:`حضور ${a.days} يوم${a.bonus?' + إضافي '+a.bonus:''}`,v:wage(a),b:a.by})),...s.E.map(({e,share})=>({d:e.date,p:e.pid,t:e.cat+(e.splits.length>1?` (نصيبه من ${e.total})`:'')+(e.note?' - '+e.note:''),v:-share,b:e.by}))].sort((a,b)=>b.d.localeCompare(a.d));
+ $('#m').innerHTML=`<div class="sh" onclick="event.stopPropagation()"><div class="r"><div><b class="big">${esc(w.name)}</b><br><small>${esc(w.role)} • اليومية ${w.rate} ج.م</small></div><button onclick="cm()">✕</button></div>
+ <div class="g3" style="margin:10px 0;text-align:center"><div><small>الأجور</small><br><b>${money(s.earned)}</b></div><div><small>السلف</small><br><b style="color:var(--a)">${money(s.ded)}</b></div><div><small>الصافي</small><br><b class="${s.net<0?'neg':'pos'}">${money(s.net)}</b></div></div>
+ <div style="display:grid;gap:6px">${ev.map(x=>`<div class="r" style="background:${x.v<0?'#fffbeb':'#ecfdf5'};border-radius:10px;padding:8px"><div><b style="font-size:12px">${esc(x.t)}</b><br><small>${x.d} • ${esc(D[x.p]?.name||'')} • ${esc(D[x.b]?.name||'')}</small></div><b style="font-size:12px">${money(x.v)}</b></div>`).join('')||empty('لا توجد حركات')}</div>
+ <div class="g2" style="margin-top:10px"><button class="p" onclick="shW()">📤 مشاركة الكشف</button>${me.admin&&s.net>0?`<button class="am" onclick="payW()">💰 صرف ${money(s.net)}</button>`:'<span></span>'}</div></div>`;$('#m').hidden=false}
+function payW(){const s=sum(S.mw,S.sp);if(!confirm(`تسجيل صرف ${s.net} ج.م لـ ${D[S.mw].name}؟ هيتصفّر رصيده.`))return;
+ mk('exp',{date:today(),pid:S.sp||all('project')[0].id,cat:'💰 صرف مستحقات',total:s.net,mode:'SINGLE',pay:1,splits:[{w:S.mw,s:s.net}],note:'صرف مستحقات'});cm();render();toast('✅ تم تسجيل الصرف')}
+const cp=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('📋 تم النسخ'),()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast('📋 تم النسخ')})};
+function shW(){const w=D[S.mw],s=sum(S.mw,S.sp);let t=`*كشف حساب - ${w.name}* (${w.role})\n🏗️ ${S.sp?D[S.sp].name:'كل الشغلانات'}\n📅 ${s.days} يوم\n💰 الأجور: ${s.earned}\n💸 السلف: ${s.ded}\n✅ *الصافي: ${s.net} ج.م*\n\n`;
+ s.A.forEach(a=>t+=`• ${a.date}: ${a.days} يوم = ${wage(a)}\n`);s.E.forEach(({e,share})=>t+=`• ${e.date}: ${e.cat} = -${share}\n`);
+ navigator.share?navigator.share({text:t}).catch(()=>{}):cp(t)}
+
+// ---------- الشغلانات ----------
+function vPrj(){let G=0;const h=all('project').map(p=>{const A=all('att').filter(a=>a.pid===p.id),E=all('exp').filter(e=>e.pid===p.id);
+ const wg=A.reduce((t,a)=>t+wage(a),0),gen=E.filter(e=>!e.splits.length).reduce((t,e)=>t+e.total,0),adv=E.filter(e=>e.splits.length&&!e.pay).reduce((t,e)=>t+e.total,0);G+=wg+gen;
+ return `<div class="c"><div class="r"><div><b>🏗️ ${esc(p.name)}</b><br><small>${A.reduce((t,a)=>t+a.days,0)} يومية</small></div><div style="text-align:left"><small>التكلفة الفعلية</small><br><b class="big pos">${money(wg+gen)}</b></div></div>
+ <div class="g3" style="text-align:center;background:#f8fafc;border-radius:12px;padding:8px;margin-top:8px"><div><small>يوميات</small><br><b style="font-size:12px">${money(wg)}</b></div><div><small>مصاريف عامة</small><br><b style="font-size:12px">${money(gen)}</b></div><div><small>سلف (جزء من اليوميات)</small><br><b style="font-size:12px;color:var(--a)">${money(adv)}</b></div></div></div>`}).join('');
+ return `<div class="c" style="background:var(--n);color:#fff"><small style="color:#cbd5e1">إجمالي تكلفة كل الشغلانات</small><div class="big" style="color:#34d399">${money(G)}</div><small style="color:#94a3b8">السلف مش بتتحسب مرتين لأنها جزء من اليوميات</small></div>${h||empty('لا توجد شغلانات')}`}
+
+// ---------- الإعدادات ----------
+function vCfg(){const A=me.admin,ls=localStorage.sync?new Date(+localStorage.sync).toLocaleString('ar-EG'):'لم يتم بعد';
+ let h=cloudCard()+`<div class="c" style="display:grid;gap:8px"><b>🔄 مزامنة بالملف (احتياطي)</b><small>من غير نت: ابعت ملف المزامنة للمشرف التاني (واتساب / بلوتوث / كابل) وهو يستلمه من هنا فيتدمج مع بياناته من غير تكرار. آخر إرسال: ${ls}</small>
+ <div class="g2"><button class="p" onclick="exportSync()">📤 إرسال ملف المزامنة</button><label class="bl">📥 استلام ملف<input type="file" accept=".json,application/json" hidden onchange="imp(this.files[0]);this.value=''"></label></div></div>`;
+ if(A){h+=`<div class="c" style="display:grid;gap:8px"><b>📊 تقارير</b><div class="g2"><button onclick="exSet()">📥 تصفية العمال</button><button onclick="exLog()">📥 سجل الحركات</button></div></div>
+ <div class="c" style="display:grid;gap:8px"><b>🔑 الحسابات</b>${all('user').map(u=>`<div class="r"><span>${esc(u.name)} <small>${u.admin?'مدير':'مشرف'}</small></span><span class="r"><button onclick="ed('${u.id}')" style="min-height:34px">✏️</button>${u.id===me.id?'':`<button onclick="rm('${u.id}','الحساب')" style="min-height:34px">حذف</button>`}</span></div>`).join('')}
+ <div class="g3"><input id="un" data-e="addU" placeholder="الاسم"><input id="up" data-e="addU" type="password" inputmode="numeric" placeholder="رقم سري"><select id="ur"><option value="0">مشرف</option><option value="1">مدير</option></select></div><button class="d" onclick="addU()">+ إضافة حساب</button></div>
+ <div class="c" style="display:grid;gap:8px"><b>🏗️ الشغلانات</b>${all('project').map(p=>`<div class="r"><span>${esc(p.name)}</span><span class="r"><button onclick="ed('${p.id}')" style="min-height:34px">✏️</button><button onclick="rm('${p.id}','الشغلانة')" style="min-height:34px">حذف</button></span></div>`).join('')}<div class="r"><input id="np" data-e="addPrj" placeholder="اسم شغلانة جديدة"><button class="d" style="min-width:70px" onclick="addPrj()">+ إضافة</button></div></div>
+ <div class="c" style="display:grid;gap:8px"><b>🏷️ البنود</b><div class="r"><input id="nc" data-e="addCat" placeholder="بند جديد (مثال: مشروبات)"><button class="d" style="min-width:70px" onclick="addCat()">+ إضافة</button></div><div style="display:flex;flex-wrap:wrap;gap:8px">${all('cat').map(c=>`<span style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:800">${esc(c.name)} <a onclick="ed('${c.id}')">✏️</a> <a onclick="rm('${c.id}','البند')" style="color:var(--r)">✕</a></span>`).join('')}</div></div>
+ <div class="c" style="display:grid;gap:8px"><b>👷 العمال</b><div class="g3"><input id="wn" data-e="addW" placeholder="الاسم"><input id="wl" data-e="addW" placeholder="المهنة"><input id="wr" data-e="addW" type="number" inputmode="decimal" placeholder="اليومية"></div><button class="d" onclick="addW()">+ إضافة عامل</button>
+ ${all('worker').map(w=>`<div class="r" style="${w.on?'':'opacity:.5'}"><span style="min-width:0">${esc(w.name)}<br><small>${esc(w.role)}</small></span><div class="r"><b style="font-size:12px">${w.rate}</b><button onclick="ed('${w.id}')" style="min-height:40px">✏️</button><button onclick="togW('${w.id}')" style="min-height:40px;font-size:12px">${w.on?'إيقاف':'تفعيل'}</button></div></div>`).join('')}</div>
+ <button onclick="wipe()" style="color:var(--r)">🗑️ مسح كل البيانات من الجهاز ده</button>`}
+ return h+logHtml()+`<div class="g2"><button onclick="chPin()">🔑 تغيير رقمي السري</button><button onclick="out()">خروج</button></div>`}
+function logHtml(){const f=me.admin?S.lu:me.id;
+ const R=[...all('att').map(a=>({u:a.u,by:a.by,t:'يومية',x:`${D[a.wid]?.name||''} — ${a.days} يوم`,p:a.pid,v:wage(a)})),...all('exp').map(e=>({u:e.u,by:e.by,t:e.cat,x:e.splits.length?(e.mode==='SINGLE'?D[e.splits[0].w]?.name:`${e.splits.length} عمال`):'مصروف عام',p:e.pid,v:e.total}))].filter(r=>!f||r.by===f).sort((a,b)=>b.u-a.u);
+ return `<div class="c" style="display:grid;gap:8px"><b>📜 سجل الحركات حسب الحساب</b>${me.admin?`<select onchange="S.lu=this.value;render()"><option value="">كل الحسابات</option>${all('user').map(u=>`<option value="${u.id}" ${u.id===S.lu?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}<small>${R.length} حركة${R.length>30?' (آخر 30)':''}</small>
+ ${R.slice(0,30).map(r=>`<div class="r" style="background:#f8fafc;border-radius:10px;padding:8px"><div><b style="font-size:12px">${esc(r.t)} — ${esc(r.x||'')}</b><br><small>${new Date(r.u).toLocaleString('ar-EG')} • ${esc(D[r.by]?.name||'')} • ${esc(D[r.p]?.name||'')}</small></div><b style="font-size:12px">${money(r.v)}</b></div>`).join('')||empty('لا توجد حركات')}</div>`}
+const addPrj=()=>{const n=val('np');if(n){mk('project',{name:n});render()}};
+const addW=()=>{const n=val('wn'),r=+$('#wr').value;if(!n||!(r>0))return toast('اكتب الاسم واليومية',1);mk('worker',{name:n,role:val('wl')||'عامل',rate:r,on:1});render()};
+const addU=()=>{const n=val('un'),p=$('#up').value;if(!n||p.length<4)return toast('اكتب الاسم ورقم سري 4 أرقام على الأقل',1);mk('user',{name:n,pin:hash(p),admin:+$('#ur').value});render()};
+const setRate=(id,v)=>{if(+v>0){upd(D[id],{rate:+v});toast('تم تحديث اليومية (الأيام القديمة ما اتغيرتش)')}};
+const togW=id=>{upd(D[id],{on:D[id].on?0:1});render()};
+const rm=(id,k)=>{if(confirm(`حذف ${k}؟ الحركات القديمة هتفضل محفوظة.`)){del(D[id]);render()}};
+function wipe(){if(!confirm('هتمسح كل البيانات من الجهاز ده بس. متأكد؟'))return;db.transaction('r','readwrite').objectStore('r').clear();for(const k in D)delete D[k];delete localStorage.me;localStorage.dq='[]';const c=cfg();if(c){c.s=0;svc(c)}render()}
+
+// ---------- التعديل ----------
+const EF={cat:[['name','اسم البند']],project:[['name','اسم الشغلانة']],worker:[['name','الاسم'],['role','المهنة'],['rate','اليومية (ج.م)','number']],user:[['name','الاسم'],['pin','رقم سري جديد (سيبه فاضي لو مش عاوز تغيّره)','password']]};
+function ed(id){const r=D[id];$('#m').innerHTML=`<div class="sh" onclick="event.stopPropagation()" style="display:grid;gap:8px"><div class="r"><b class="big">✏️ تعديل</b><button onclick="cm()">✕</button></div>${EF[r.t].map(([k,l,ty])=>`<small>${l}</small><input id="f_${k}" data-e="edSaveCur" type="${ty||'text'}" ${ty==='number'?'inputmode="decimal"':''} value="${ty==='password'?'':esc(r[k])}">`).join('')}<button class="p" onclick="edSave('${id}')">حفظ</button></div>`;S.ed=id;$('#m').hidden=false}
+function edSave(id){const r=D[id],o={};for(const[k]of EF[r.t]){const v=$('#f_'+k).value.trim();
+ if(k==='pin'){if(v){if(v.length<4)return toast('الرقم السري 4 أرقام على الأقل',1);o.pin=hash(v)}}
+ else if(k==='rate'){if(!(+v>0))return toast('اكتب يومية صحيحة',1);o.rate=+v}
+ else{if(!v&&k==='name')return toast('الاسم مطلوب',1);o[k]=v||'عامل'}}
+ if(r.t==='cat'&&o.name!==r.name){const old=r.name;all('exp').filter(e=>e.cat===old).forEach(e=>upd(e,{cat:o.name}))}
+ upd(r,o);cm();render();toast('✅ تم التعديل')}
+const catName=n=>/^\p{Extended_Pictographic}/u.test(n)?n:'🏷️ '+n;
+const addCat=()=>{const n=val('nc');if(!n)return;const f=catName(n);if(all('cat').some(c=>c.name===f||c.name===n))return toast('البند موجود بالفعل',1);mk('cat',{name:f});render()};
+function ee(id){const e=D[id],C=all('cat').map(c=>c.name);if(!C.includes(e.cat))C.unshift(e.cat);
+ $('#m').innerHTML=`<div class="sh" onclick="event.stopPropagation()" style="display:grid;gap:8px"><div class="r"><b class="big">✏️ تعديل الحركة</b><button onclick="cm()">✕</button></div><div class="g2"><input type="date" id="e_d" value="${e.date}"><select id="e_p">${opts(all('project'),e.pid)}</select></div><select id="e_c">${C.map(n=>`<option ${n===e.cat?'selected':''}>${esc(n)}</option>`).join('')}</select><div class="g2"><input id="e_a" type="number" inputmode="decimal" value="${e.total}"><input id="e_n" value="${esc(e.note)}" placeholder="ملاحظة"></div><small>${e.splits.length>1?'لو غيّرت المبلغ هيتوزع بالتساوي على نفس العمال':''}</small><button class="p" onclick="eeSave('${id}')">حفظ</button></div>`;$('#m').hidden=false}
+function eeSave(id){const e=D[id],t=+$('#e_a').value;if(!(t>0))return toast('اكتب مبلغ صحيح',1);
+ upd(e,{date:$('#e_d').value||e.date,pid:$('#e_p').value,cat:$('#e_c').value,total:t,note:$('#e_n').value.trim(),splits:e.splits.length?split(t,e.splits.map(s=>s.w)):[]});cm();render();toast('✅ تم التعديل')}
+
+// ---------- المزامنة والتصدير ----------
+const dl=f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+async function exportSync(){const f=new File([JSON.stringify({v:1,r:Object.values(D)})],`مزامنة-دفتر-المقاول-${today()}.json`,{type:'application/json'});localStorage.sync=Date.now();
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'مزامنة دفتر المقاول'});return render()}}catch(e){if(e.name==='AbortError')return}dl(f);render()}
+async function imp(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.r))throw 0;
+ const ch=j.r.filter(r=>r&&typeof r.id==='string'&&/^[\w-]+$/.test(r.id)&&TY.includes(r.t)&&r.u&&(!D[r.id]||D[r.id].u<r.u));put(ch);attLoad();toast(`✅ تم دمج ${ch.length} تعديل`);render()}catch(e){toast('الملف غير صالح',1)}}
+const csv=r=>'\uFEFF'+r.map(x=>x.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+const exSet=()=>{const r=[['العامل','المهنة','الأيام','الأجور','الخصومات','الصافي']];all('worker').forEach(w=>{const s=sum(w.id);r.push([w.name,w.role,s.days,s.earned,s.ded,s.net])});dl(new File([csv(r)],`تصفية-${today()}.csv`,{type:'text/csv'}))};
+const exLog=()=>{const r=[['التاريخ','النوع','الشغلانة','العامل','التفاصيل','المبلغ','سجّله']];all('att').forEach(a=>r.push([a.date,'يومية',D[a.pid]?.name,D[a.wid]?.name,a.days+' يوم',wage(a),D[a.by]?.name]));
+ all('exp').forEach(e=>r.push([e.date,'مصروف/سلفة',D[e.pid]?.name,e.splits.map(s=>D[s.w]?.name).join('، ')||'عام',e.cat,e.total,D[e.by]?.name]));dl(new File([csv(r)],`سجل-الحركات-${today()}.csv`,{type:'text/csv'}))};
+
+// ---------- المزامنة الأونلاين (Supabase REST) ----------
+const cfg=()=>{try{return JSON.parse(localStorage.cfg||'null')}catch{return null}},svc=c=>localStorage.cfg=JSON.stringify(c),dq=()=>JSON.parse(localStorage.dq||'[]');
+let kt,busy=0;
+const kick=()=>{clearTimeout(kt);kt=setTimeout(sync,1200);badge()};
+function badge(m){const e=$('#ss');if(!e)return;const c=cfg(),n=dq().length;e.textContent=m||(!c?'💾 محلي فقط':!navigator.onLine?`📴 بدون نت${n?' • '+n+' بانتظار الرفع':''}`:n?`⏳ ${n} بانتظار الرفع`:'☁️ متزامن')}
+const okRec=r=>r&&typeof r.id==='string'&&/^[\w-]+$/.test(r.id)&&TY.includes(r.t)&&r.u;
+function safeRender(){if(!me||!localStorage.me){if(all('user').length!==document.querySelectorAll('#lu option').length)render();return}
+ if(!$('#m').hidden)return;const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;
+ if(S.tab==='att'&&$('#al'))return;keep();render()}
+async function sync(m){const c=cfg();if(!c||busy||!navigator.onLine)return m&&toast(c?'مفيش نت دلوقتي':'الجهاز مش مربوط بسيرفر',1);busy=1;badge('🔄 جاري المزامنة...');let n=0;
+ try{const H={apikey:c.k,Authorization:'Bearer '+c.k,'x-ws':c.w,'Content-Type':'application/json'},B=`${c.u}/rest/v1/records`;
+  for(let more=1;more;){const r=await fetch(`${B}?ws=eq.${encodeURIComponent(c.w)}&srv=gte.${c.s||0}&order=srv.asc&limit=500&select=data,srv`,{headers:H});if(!r.ok)throw r.status;const a=await r.json(),ch=[];
+   a.forEach(x=>{const d=x.data;if(okRec(d)&&(!D[d.id]||D[d.id].u<d.u))ch.push(d);c.s=Math.max(c.s||0,x.srv)});if(ch.length){put(ch,1);n+=ch.length}more=a.length===500&&a[0].srv!==a[499].srv}
+  const q=dq().filter(i=>D[i]),snap=Object.fromEntries(q.map(i=>[i,D[i].u]));
+  for(let i=0;i<q.length;i+=200){const rows=q.slice(i,i+200).map(id=>({ws:c.w,id,u:D[id].u,data:D[id]}));
+   const r=await fetch(`${B}?on_conflict=ws,id`,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});if(!r.ok)throw r.status}
+  localStorage.dq=JSON.stringify(dq().filter(i=>D[i]&&D[i].u!==snap[i]));svc(c);localStorage.ls=Date.now();badge();
+  m&&toast('✅ تمت المزامنة'+(n?` (${n} تحديث)`:''));if(n)safeRender()
+ }catch(e){badge('⚠️ تعذرت المزامنة'+(typeof e==='number'?' ('+e+')':''));m&&toast('تعذرت المزامنة — راجع إعدادات الربط أو النت',1)}finally{busy=0}}
+function cloudCard(){const c=cfg(),A=me.admin;return `<div class="c" style="display:grid;gap:8px"><b>☁️ المزامنة الأونلاين</b><small>${c?`مربوط • آخر مزامنة: ${localStorage.ls?new Date(+localStorage.ls).toLocaleString('ar-EG'):'لسه'} • شغال أوفلاين وبيرفع تلقائيًا لما النت يرجع`:'الجهاز شغال محلي. اربطه بسيرفر عشان المشرفين يتزامنوا مع بعض.'}</small><div class="g2"><button class="p" onclick="sync(1)">🔄 مزامنة الآن</button><button onclick="pasteLink()">📋 لصق كود الربط</button></div>${A?`<div class="g2"><button onclick="setCloud()">⚙️ إعداد السيرفر</button><button onclick="copyLink()">📤 نسخ كود الربط</button></div>`:''}${c?`<button onclick="unlink()" style="font-size:12px">فصل الربط</button>`:''}</div>`}
+const okUrl=u=>/^https:\/\/[^/]+/.test(u)||/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(u);
+const link=c=>{svc({...c,s:0});localStorage.dq=JSON.stringify(Object.keys(D));badge();sync(1)};
+function pasteLink(){const t=prompt('الصق كود الربط هنا');if(!t)return;try{const j=JSON.parse(atob(t.trim()));if(!okUrl(j.u)||!j.k||!j.w)throw 0;link(j)}catch(e){toast('كود الربط غير صحيح',1)}}
+function setCloud(){const o=cfg()||{},u=(prompt('رابط Supabase (Project URL)',o.u||'https://')||'').trim().replace(/\/$/,'');if(!okUrl(u))return toast('الرابط لازم يبدأ بـ https://',1);const k=(prompt('مفتاح anon / publishable',o.k||'')||'').trim();if(!k)return;
+ const w=(prompt('كود المجموعة (سيبه زي ما هو أو اكتب كود سري جديد)',o.w||[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(36).padStart(2,'0')).join(''))||'').trim();if(w.length<10)return toast('كود المجموعة 10 حروف على الأقل',1);link({u,k,w})}
+const copyLink=()=>{const c=cfg();c?cp(btoa(JSON.stringify({u:c.u,k:c.k,w:c.w}))):toast('اربط السيرفر الأول',1)};
+const unlink=()=>{if(confirm('فصل الربط؟ بياناتك المحلية هتفضل زي ما هي.')){delete localStorage.cfg;localStorage.dq='[]';badge();render()}};
+setInterval(sync,15000);addEventListener('online',()=>{badge();sync()});addEventListener('offline',()=>badge());document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&sync());
+
+const theme=t=>{const d=document.documentElement;t=typeof t==='string'?t:d.dataset.th==='dark'?'light':'dark';d.dataset.th=t;localStorage.th=t;$('#th').textContent=t==='dark'?'☀️':'🌙';$('meta[name=theme-color]').content=t==='dark'?'#0b1220':'#0f172a'};
+theme(localStorage.th||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+document.addEventListener('click',e=>{if(e.target.closest('button'))navigator.vibrate?.(8)});
+const EN={doLogin,setup,addPrj,addW,addU,addCat,addExp,edSaveCur:()=>edSave(S.ed)};
+document.addEventListener('keydown',e=>{const f=EN[e.target.dataset?.e];if(e.key==='Enter'&&f){e.preventDefault();f()}});
+open().then(()=>{navigator.storage?.persist?.();attLoad();render();sync();if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}).catch(()=>{$('#v').innerHTML=empty('المتصفح مش قادر يفتح التخزين المحلي. افتح الملف من متصفح عادي (مش وضع الخصوصية).')});
+</script></body></html>
