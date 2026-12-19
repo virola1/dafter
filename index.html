@@ -4,32 +4,36 @@
 <meta name="theme-color" content="#1e293b"><title>دفتر المقاول</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--n:#0f172a;--g:#059669;--a:#d97706;--r:#dc2626;--bg:#eef2f7;--cd:#fff;--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ip:#f8fafc}
-:root[data-th=dark]{--n:#1e2c45;--bg:#0b1220;--cd:#162033;--bd:#26334a;--tx:#e5edf8;--mu:#93a4bf;--ip:#0f192b}
+:root{--n:#0f172a;--g:#059669;--a:#d97706;--r:#dc2626;--bg:#f3f5fa;--cd:#fff;--bd:#e6eaf2;--tx:#0f172a;--mu:#64748b;--ip:#f1f5f9;--sh:0 2px 14px #1e293b12}
+:root[data-th=dark]{--n:#1e2c45;--bg:#0a101d;--cd:#141d30;--bd:#24304a;--tx:#e5edf8;--mu:#93a4bf;--ip:#0e1727;--sh:0 2px 14px #0006}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;overscroll-behavior-y:contain}
-#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:92px}
-header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-radius:0 0 20px 20px;box-shadow:0 4px 16px #0003}
-h1{font-size:17px;margin:0}main{padding:12px;display:grid;gap:10px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:104px}
+header{background:linear-gradient(135deg,#0b1224,#17325a 70%,#0f766e);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-radius:0 0 26px 26px;box-shadow:0 6px 24px #0f172a40}
+h1{font-size:18px;margin:0;letter-spacing:.2px}main{padding:14px 12px;display:grid;gap:12px}
+.av{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:linear-gradient(135deg,#34d399,#059669);color:#fff;border:2px solid #ffffff55;font-weight:800;display:flex;align-items:center;justify-content:center}
 .fd>*{animation:f .22s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}}
-.c{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:12px;box-shadow:0 1px 3px #0000000d}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.c{overflow-wrap:anywhere;background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:14px;box-shadow:var(--sh)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .r{display:flex;align-items:center;justify-content:space-between;gap:8px}
-input,select{width:100%;height:46px;padding:0 12px;border:1px solid var(--bd);border-radius:14px;background:var(--ip);font:inherit;font-size:16px;font-weight:700;color:var(--tx)}
-button,.bl{font:inherit;font-weight:800;border:1px solid var(--bd);background:var(--ip);color:var(--tx);border-radius:14px;min-height:46px;padding:0 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .08s}
+.g2>*,.g3>*,.g4>*,.r>*{min-width:0}
+input,select{width:100%;height:48px;padding:0 14px;border:1.5px solid transparent;border-radius:16px;background:var(--ip);font:inherit;font-size:16px;font-weight:700;color:var(--tx);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px #05966929}
+button,.bl{font:inherit;font-weight:800;border:1px solid var(--bd);background:var(--ip);color:var(--tx);border-radius:16px;min-height:48px;padding:0 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .08s,box-shadow .15s}
 button:active{transform:scale(.95)}
-.p{background:var(--g);color:#fff;border-color:var(--g)}.d{background:var(--n);color:#fff;border-color:var(--n)}.am{background:var(--a);color:#fff;border-color:var(--a)}.on{background:#fffbeb;border:2px solid var(--a);color:#78350f}
+.p{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:transparent;box-shadow:0 6px 16px #05966940}.d{background:var(--n);color:#fff;border-color:var(--n)}.am{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:transparent;box-shadow:0 6px 16px #d9770640}.on{background:#fffbeb;border:2px solid var(--a);color:#78350f}
 small{font-size:11px;color:var(--mu);font-weight:700}.big{font-size:18px}.neg{color:var(--r)}.pos{color:#047857}
-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:var(--cd);border-top:1px solid var(--bd);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 16px #0001}
-nav button{border:0;background:none;min-height:52px;font-size:11px;color:var(--mu);flex-direction:column;gap:2px}nav .a{color:var(--g);background:#05966922}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:460px;margin:auto;background:var(--cd);border:1px solid var(--bd);border-radius:24px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:6px;z-index:6;box-shadow:0 10px 30px #0f172a2e}
+nav button{border:0;background:none;min-height:54px;font-size:10px;color:var(--mu);flex-direction:column;gap:3px;border-radius:18px;padding:0 2px}nav .a{color:var(--g);background:#05966922}
 .mo{position:fixed;inset:0;background:#0f172acc;z-index:9;display:flex;align-items:flex-end;justify-content:center}.mo[hidden]{display:none}
-.sh{background:var(--cd);color:var(--tx);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px calc(16px) calc(16px + env(safe-area-inset-bottom))}
-#t{position:fixed;top:72px;left:50%;transform:translateX(-50%);width:92%;max-width:440px;z-index:20;pointer-events:none}
-.ts{background:var(--n);color:#fff;padding:10px 14px;border-radius:14px;margin-bottom:6px;font-weight:800;font-size:13px;box-shadow:0 6px 20px #0004}.ts.e{background:var(--r)}
+.sh{background:var(--cd);color:var(--tx);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#t{position:fixed;top:78px;left:50%;transform:translateX(-50%);width:92%;max-width:440px;z-index:20;pointer-events:none}
+.ts{background:var(--n);color:#fff;padding:11px 16px;border-radius:16px;margin-bottom:6px;font-weight:800;font-size:13px;box-shadow:0 8px 24px #0005}.ts.e{background:var(--r)}
 [data-th=dark] [style*="#fffbeb"],[data-th=dark] [style*="#f8fafc"],[data-th=dark] [style*="#ecfdf5"]{background:#243049!important;color:var(--tx)}
 [data-th=dark] .on{background:#3a2e12;color:#fcd34d}[data-th=dark] .pos{color:#34d399}
-</style></head><body>
-<div id="app"><header><div><h1>🏗️ دفتر المقاول</h1><small id="ss" style="color:#cbd5e1"></small></div><span class="r" style="gap:8px"><button id="th" onclick="theme()" style="min-height:34px;padding:0 10px;background:#ffffff22;border:0;color:#fff">🌙</button><span id="hu"></span></span></header><main id="v"></main></div>
+</style>
+</head><body>
+<div id="app"><header><div><h1>🏗️ دفتر المقاول</h1><small id="ss" onclick="go('acc')" style="color:#cbd5e1;cursor:pointer"></small></div><span class="r" style="gap:8px"><button id="th" onclick="theme()" style="min-height:34px;padding:0 10px;background:#ffffff22;border:0;color:#fff">🌙</button><span id="hu"></span></span></header><main id="v"></main></div>
 <nav id="nav"></nav><div id="m" class="mo" hidden onclick="cm()"></div><div id="t"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -53,7 +57,9 @@ const del=r=>upd(r,{d:1});
 
 // ---------- الحالة ----------
 const S={tab:'att',date:today(),pid:'',att:{},q:'',mode:'SINGLE',cat:'',sel:new Set(),w:'',amt:'',note:'',sp:'',xd:'',xp:'',lu:''};
-const TABS=[['att','📋','اليومية'],['exp','💸','سلف وبنود'],['set','👥','التصفية'],['prj','🏗️','الشغلانات',1],['cfg','⚙️','الإعدادات']];
+const TABS=[['att','اليومية'],['exp','سلف وبنود'],['set','التصفية'],['prj','الشغلانات',1],['log','السجل'],['cfg','الإعدادات',1]];
+const IC={att:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>',exp:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M3 11h18M16 15h2M6 7l9-3 2 3"/>',set:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2c2.2.6 3.5 2.4 3.5 5.8"/>',prj:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cfg:'<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const wage=a=>a.days*a.rate+(a.bonus||0);
 function sum(wid,pid){const A=all('att').filter(a=>a.wid===wid&&(!pid||a.pid===pid)),E=[];
  all('exp').forEach(e=>{if(pid&&e.pid!==pid)return;const s=e.splits.find(x=>x.w===wid);if(s)E.push({e,share:s.s})});
@@ -76,11 +82,11 @@ const out=()=>{delete localStorage.me;me=null;render()};
 function chPin(){const p=prompt('الرقم السري الجديد (4 أرقام على الأقل)');if(p&&p.length>=4){upd(me,{pin:hash(p)});toast('تم تغيير الرقم السري ✓')}}
 
 // ---------- الرسم ----------
-function render(){me=D[localStorage.me];badge();$('#hu').innerHTML=me&&!me.d?`${esc(me.name)} <button onclick="out()" style="min-height:30px;font-size:11px;display:inline-flex">خروج</button>`:'';
+function render(){me=D[localStorage.me];badge();$('#hu').innerHTML=me&&!me.d?`<button class="av" onclick="go('${S.tab==='acc'?'att':'acc'}')" title="حسابي والمزامنة">${esc(me.name[0]||'?')}</button>`:'';
  if(!me||me.d)return login();
- const T=TABS.filter(t=>!t[3]||me.admin);if(!T.find(t=>t[0]===S.tab))S.tab='att';
- $('#nav').innerHTML=T.map(t=>`<button class="${t[0]===S.tab?'a':''}" onclick="go('${t[0]}')"><span style="font-size:18px">${t[1]}</span>${t[2]}</button>`).join('');
- $('#v').innerHTML=({att:vAtt,exp:vExp,set:vSet,prj:vPrj,cfg:vCfg})[S.tab]();
+ const T=TABS.filter(t=>!t[2]||me.admin);if(S.tab!=='acc'&&!T.find(t=>t[0]===S.tab))S.tab='att';
+ $('#nav').innerHTML=T.map(t=>`<button class="${t[0]===S.tab?'a':''}" onclick="go('${t[0]}')">${ico(t[0])}<span>${t[1]}</span></button>`).join('');
+ $('#v').innerHTML=({att:vAtt,exp:vExp,set:vSet,prj:vPrj,log:vLog,cfg:vCfg,acc:vAcc})[S.tab]();
  if(S.tab==='att')sumBar();if(S.tab==='exp')prev()}
 const go=t=>{keep();S.tab=t;if(t==='att')attLoad();render();scrollTo(0,0);const v=$('#v');v.classList.remove('fd');void v.offsetWidth;v.classList.add('fd')};
 const cm=()=>{$('#m').hidden=true};
@@ -98,7 +104,7 @@ function vAtt(){const P=all('project');if(!P.length||!all('worker').some(w=>w.on
  <div style="background:var(--n);color:#fff;border-radius:12px;padding:10px;margin-top:8px;font-weight:800;font-size:13px" id="sb"></div>
  <div class="g3" style="margin-top:8px"><button onclick="allD(1)">✓ تحضير الكل</button><button onclick="allD(0)">تصفير الكل</button><button onclick="go('exp')">💸 سلفة</button></div></div>
  <input placeholder="🔍 ابحث بالاسم أو المهنة" value="${esc(S.q)}" oninput="S.q=this.value;$('#al').innerHTML=attList()">
- <div id="al" style="display:grid;gap:8px">${attList()}</div><button class="p" style="min-height:52px;position:sticky;bottom:84px;z-index:4;box-shadow:0 8px 20px #05966955" onclick="saveAtt()">✅ حفظ يومية الشغلانة</button>`}
+ <div id="al" style="display:grid;gap:8px">${attList()}</div><button class="p" style="min-height:52px;position:sticky;bottom:96px;z-index:4;box-shadow:0 8px 20px #05966955" onclick="saveAtt()">✅ حفظ يومية الشغلانة</button>`}
 function sumBar(){const v=Object.values(S.att),n=v.filter(x=>x.d>0);const e=$('#sb');if(e)e.innerHTML=`${n.length} عامل (${n.reduce((t,x)=>t+x.d,0)} يوم) — الإجمالي: ${money(v.reduce((t,x)=>t+x.d*x.r+x.b,0))}`}
 const setD=(id,v)=>{S.att[id].d=v;if(!v)S.att[id].b=0;$('#al').innerHTML=attList();sumBar()};
 const allD=v=>{Object.values(S.att).forEach(x=>{x.d=v;if(!v)x.b=0});$('#al').innerHTML=attList();sumBar()};
@@ -163,22 +169,25 @@ function vPrj(){let G=0;const h=all('project').map(p=>{const A=all('att').filter
  return `<div class="c" style="background:var(--n);color:#fff"><small style="color:#cbd5e1">إجمالي تكلفة كل الشغلانات</small><div class="big" style="color:#34d399">${money(G)}</div><small style="color:#94a3b8">السلف مش بتتحسب مرتين لأنها جزء من اليوميات</small></div>${h||empty('لا توجد شغلانات')}`}
 
 // ---------- الإعدادات ----------
-function vCfg(){const A=me.admin,ls=localStorage.sync?new Date(+localStorage.sync).toLocaleString('ar-EG'):'لم يتم بعد';
- let h=cloudCard()+`<div class="c" style="display:grid;gap:8px"><b>🔄 مزامنة بالملف (احتياطي)</b><small>من غير نت: ابعت ملف المزامنة للمشرف التاني (واتساب / بلوتوث / كابل) وهو يستلمه من هنا فيتدمج مع بياناته من غير تكرار. آخر إرسال: ${ls}</small>
+const userCard=()=>`<div class="c" style="display:grid;gap:12px"><div class="r"><div style="display:flex;gap:12px;align-items:center"><div class="av big" style="width:48px;height:48px;font-size:20px">${esc(me.name[0]||'?')}</div><div><b class="big">${esc(me.name)}</b><br><small>${me.admin?'مدير':'مشرف'}</small></div></div><button onclick="go('att')" style="min-height:38px">✕ رجوع</button></div><div class="g2"><button onclick="chPin()">🔑 تغيير الرقم السري</button><button onclick="out()" style="color:var(--r)">تسجيل خروج</button></div></div>`;
+function vAcc(){const A=me.admin,ls=localStorage.sync?new Date(+localStorage.sync).toLocaleString('ar-EG'):'لم يتم بعد';
+ let h=userCard()+cloudCard()+`<div class="c" style="display:grid;gap:8px"><b>🔄 مزامنة بالملف (احتياطي)</b><small>من غير نت: ابعت ملف المزامنة للمشرف التاني (واتساب / بلوتوث / كابل) وهو يستلمه من هنا فيتدمج مع بياناته من غير تكرار. آخر إرسال: ${ls}</small>
  <div class="g2"><button class="p" onclick="exportSync()">📤 إرسال ملف المزامنة</button><label class="bl">📥 استلام ملف<input type="file" accept=".json,application/json" hidden onchange="imp(this.files[0]);this.value=''"></label></div></div>`;
  if(A){h+=`<div class="c" style="display:grid;gap:8px"><b>📊 تقارير</b><div class="g2"><button onclick="exSet()">📥 تصفية العمال</button><button onclick="exLog()">📥 سجل الحركات</button></div></div>
  <div class="c" style="display:grid;gap:8px"><b>🔑 الحسابات</b>${all('user').map(u=>`<div class="r"><span>${esc(u.name)} <small>${u.admin?'مدير':'مشرف'}</small></span><span class="r"><button onclick="ed('${u.id}')" style="min-height:34px">✏️</button>${u.id===me.id?'':`<button onclick="rm('${u.id}','الحساب')" style="min-height:34px">حذف</button>`}</span></div>`).join('')}
  <div class="g3"><input id="un" data-e="addU" placeholder="الاسم"><input id="up" data-e="addU" type="password" inputmode="numeric" placeholder="رقم سري"><select id="ur"><option value="0">مشرف</option><option value="1">مدير</option></select></div><button class="d" onclick="addU()">+ إضافة حساب</button></div>
- <div class="c" style="display:grid;gap:8px"><b>🏗️ الشغلانات</b>${all('project').map(p=>`<div class="r"><span>${esc(p.name)}</span><span class="r"><button onclick="ed('${p.id}')" style="min-height:34px">✏️</button><button onclick="rm('${p.id}','الشغلانة')" style="min-height:34px">حذف</button></span></div>`).join('')}<div class="r"><input id="np" data-e="addPrj" placeholder="اسم شغلانة جديدة"><button class="d" style="min-width:70px" onclick="addPrj()">+ إضافة</button></div></div>
- <div class="c" style="display:grid;gap:8px"><b>🏷️ البنود</b><div class="r"><input id="nc" data-e="addCat" placeholder="بند جديد (مثال: مشروبات)"><button class="d" style="min-width:70px" onclick="addCat()">+ إضافة</button></div><div style="display:flex;flex-wrap:wrap;gap:8px">${all('cat').map(c=>`<span style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:800">${esc(c.name)} <a onclick="ed('${c.id}')">✏️</a> <a onclick="rm('${c.id}','البند')" style="color:var(--r)">✕</a></span>`).join('')}</div></div>
- <div class="c" style="display:grid;gap:8px"><b>👷 العمال</b><div class="g3"><input id="wn" data-e="addW" placeholder="الاسم"><input id="wl" data-e="addW" placeholder="المهنة"><input id="wr" data-e="addW" type="number" inputmode="decimal" placeholder="اليومية"></div><button class="d" onclick="addW()">+ إضافة عامل</button>
- ${all('worker').map(w=>`<div class="r" style="${w.on?'':'opacity:.5'}"><span style="min-width:0">${esc(w.name)}<br><small>${esc(w.role)}</small></span><div class="r"><b style="font-size:12px">${w.rate}</b><button onclick="ed('${w.id}')" style="min-height:40px">✏️</button><button onclick="togW('${w.id}')" style="min-height:40px;font-size:12px">${w.on?'إيقاف':'تفعيل'}</button></div></div>`).join('')}</div>
  <button onclick="wipe()" style="color:var(--r)">🗑️ مسح كل البيانات من الجهاز ده</button>`}
- return h+logHtml()+`<div class="g2"><button onclick="chPin()">🔑 تغيير رقمي السري</button><button onclick="out()">خروج</button></div>`}
+ return h}
+function vCfg(){return `<small style="padding:0 4px">البيانات الأساسية: الشغلانات والعمال والبنود</small>
+ <div class="c" style="display:grid;gap:8px"><b>🏗️ الشغلانات</b>${all('project').map(p=>`<div class="r"><span>${esc(p.name)}</span><span class="r"><button onclick="ed('${p.id}')" style="min-height:34px">✏️</button><button onclick="rm('${p.id}','الشغلانة')" style="min-height:34px">حذف</button></span></div>`).join('')}<div class="r"><input id="np" data-e="addPrj" placeholder="اسم شغلانة جديدة"><button class="d" style="min-width:96px;white-space:nowrap" onclick="addPrj()">+ إضافة</button></div></div>
+ <div class="c" style="display:grid;gap:8px"><b>🏷️ البنود</b><div class="r"><input id="nc" data-e="addCat" placeholder="بند جديد (مثال: مشروبات)"><button class="d" style="min-width:96px;white-space:nowrap" onclick="addCat()">+ إضافة</button></div><div style="display:flex;flex-wrap:wrap;gap:8px">${all('cat').map(c=>`<span style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:800">${esc(c.name)} <a onclick="ed('${c.id}')">✏️</a> <a onclick="rm('${c.id}','البند')" style="color:var(--r)">✕</a></span>`).join('')}</div></div>
+ <div class="c" style="display:grid;gap:8px"><b>👷 العمال</b><div class="g3"><input id="wn" data-e="addW" placeholder="الاسم"><input id="wl" data-e="addW" placeholder="المهنة"><input id="wr" data-e="addW" type="number" inputmode="decimal" placeholder="اليومية"></div><button class="d" onclick="addW()">+ إضافة عامل</button>
+ ${all('worker').map(w=>`<div class="r" style="${w.on?'':'opacity:.5'}"><span style="min-width:0">${esc(w.name)}<br><small>${esc(w.role)}</small></span><div class="r"><b style="font-size:12px">${w.rate}</b><button onclick="ed('${w.id}')" style="min-height:40px">✏️</button><button onclick="togW('${w.id}')" style="min-height:40px;font-size:12px">${w.on?'إيقاف':'تفعيل'}</button></div></div>`).join('')}</div>`}
+const vLog=()=>logHtml();
 function logHtml(){const f=me.admin?S.lu:me.id;
  const R=[...all('att').map(a=>({u:a.u,by:a.by,t:'يومية',x:`${D[a.wid]?.name||''} — ${a.days} يوم`,p:a.pid,v:wage(a)})),...all('exp').map(e=>({u:e.u,by:e.by,t:e.cat,x:e.splits.length?(e.mode==='SINGLE'?D[e.splits[0].w]?.name:`${e.splits.length} عمال`):'مصروف عام',p:e.pid,v:e.total}))].filter(r=>!f||r.by===f).sort((a,b)=>b.u-a.u);
- return `<div class="c" style="display:grid;gap:8px"><b>📜 سجل الحركات حسب الحساب</b>${me.admin?`<select onchange="S.lu=this.value;render()"><option value="">كل الحسابات</option>${all('user').map(u=>`<option value="${u.id}" ${u.id===S.lu?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}<small>${R.length} حركة${R.length>30?' (آخر 30)':''}</small>
- ${R.slice(0,30).map(r=>`<div class="r" style="background:#f8fafc;border-radius:10px;padding:8px"><div><b style="font-size:12px">${esc(r.t)} — ${esc(r.x||'')}</b><br><small>${new Date(r.u).toLocaleString('ar-EG')} • ${esc(D[r.by]?.name||'')} • ${esc(D[r.p]?.name||'')}</small></div><b style="font-size:12px">${money(r.v)}</b></div>`).join('')||empty('لا توجد حركات')}</div>`}
+ return `<div class="c" style="display:grid;gap:8px"><b>📜 سجل الحركات</b>${me.admin?`<select onchange="S.lu=this.value;render()"><option value="">كل الحسابات</option>${all('user').map(u=>`<option value="${u.id}" ${u.id===S.lu?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}<small>${R.length} حركة${R.length>50?' (آخر 50)':''}</small>
+ ${R.slice(0,50).map(r=>`<div class="r" style="background:#f8fafc;border-radius:10px;padding:8px"><div><b style="font-size:12px">${esc(r.t)} — ${esc(r.x||'')}</b><br><small>${new Date(r.u).toLocaleString('ar-EG')} • ${esc(D[r.by]?.name||'')} • ${esc(D[r.p]?.name||'')}</small></div><b style="font-size:12px">${money(r.v)}</b></div>`).join('')||empty('لا توجد حركات')}</div>`}
 const addPrj=()=>{const n=val('np');if(n){mk('project',{name:n});render()}};
 const addW=()=>{const n=val('wn'),r=+$('#wr').value;if(!n||!(r>0))return toast('اكتب الاسم واليومية',1);mk('worker',{name:n,role:val('wl')||'عامل',rate:r,on:1});render()};
 const addU=()=>{const n=val('un'),p=$('#up').value;if(!n||p.length<4)return toast('اكتب الاسم ورقم سري 4 أرقام على الأقل',1);mk('user',{name:n,pin:hash(p),admin:+$('#ur').value});render()};
@@ -224,7 +233,8 @@ function safeRender(){if(!me||!localStorage.me){if(all('user').length!==document
  if(!$('#m').hidden)return;const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;
  if(S.tab==='att'&&$('#al'))return;keep();render()}
 async function sync(m){const c=cfg();if(!c||busy||!navigator.onLine)return m&&toast(c?'مفيش نت دلوقتي':'الجهاز مش مربوط بسيرفر',1);busy=1;badge('🔄 جاري المزامنة...');let n=0;
- try{const H={apikey:c.k,Authorization:'Bearer '+c.k,'x-ws':c.w,'Content-Type':'application/json'},B=`${c.u}/rest/v1/records`;
+ try{const H={apikey:c.k,'x-ws':c.w,'Content-Type':'application/json'},B=`${c.u}/rest/v1/records`;
+  if(/^eyJ/.test(c.k))H.Authorization='Bearer '+c.k;
   for(let more=1;more;){const r=await fetch(`${B}?ws=eq.${encodeURIComponent(c.w)}&srv=gte.${c.s||0}&order=srv.asc&limit=500&select=data,srv`,{headers:H});if(!r.ok)throw r.status;const a=await r.json(),ch=[];
    a.forEach(x=>{const d=x.data;if(okRec(d)&&(!D[d.id]||D[d.id].u<d.u))ch.push(d);c.s=Math.max(c.s||0,x.srv)});if(ch.length){put(ch,1);n+=ch.length}more=a.length===500&&a[0].srv!==a[499].srv}
   const q=dq().filter(i=>D[i]),snap=Object.fromEntries(q.map(i=>[i,D[i].u]));
