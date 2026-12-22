@@ -28,7 +28,10 @@ nav button{border:0;background:none;min-height:54px;font-size:10px;color:var(--m
 .mo{position:fixed;inset:0;background:#0f172acc;z-index:9;display:flex;align-items:flex-end;justify-content:center}.mo[hidden]{display:none}
 .sh{background:var(--cd);color:var(--tx);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:28px 28px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 #t{position:fixed;top:78px;left:50%;transform:translateX(-50%);width:92%;max-width:440px;z-index:20;pointer-events:none}
-.ts{background:var(--n);color:#fff;padding:11px 16px;border-radius:16px;margin-bottom:6px;font-weight:800;font-size:13px;box-shadow:0 8px 24px #0005}.ts.e{background:var(--r)}.ts{display:flex;justify-content:space-between;align-items:center;gap:10px}.ts button{pointer-events:auto;min-height:32px;background:#ffffff2e;color:#fff;border:0;padding:0 12px;border-radius:12px}
+.ts{background:var(--n);color:#fff;padding:11px 16px;border-radius:16px;margin-bottom:6px;font-weight:800;font-size:13px;box-shadow:0 8px 24px #0005}.ts.e{background:var(--r)}
+[onclick],label,select,summary{cursor:pointer}.ib{min-width:40px;width:40px;min-height:40px;padding:0;border-radius:12px;font-size:15px;flex:none}
+.chip{display:flex;align-items:center;gap:2px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:2px 10px 2px 2px;font-size:12px;font-weight:800;color:#78350f}.chip .ib{min-width:34px;width:34px;min-height:34px;font-size:13px;background:#ffffffb3;border-color:#fde68a}
+[data-th=dark] .chip{background:#3a2e12;border-color:#5b4a1f;color:#fcd34d}[data-th=dark] .chip .ib{background:#ffffff14;border-color:#5b4a1f}.ts{display:flex;justify-content:space-between;align-items:center;gap:10px}.ts button{pointer-events:auto;min-height:32px;background:#ffffff2e;color:#fff;border:0;padding:0 12px;border-radius:12px}
 .av.dot{position:relative}.av.dot::after{content:'';position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #17325a}
 [data-th=dark] [style*="#fffbeb"],[data-th=dark] [style*="#f8fafc"],[data-th=dark] [style*="#ecfdf5"]{background:#243049!important;color:var(--tx)}
 [data-th=dark] .on{background:#3a2e12;color:#fcd34d}[data-th=dark] .pos{color:#34d399}
@@ -185,22 +188,22 @@ function vAcc(){const A=me.admin,ls=localStorage.sync?new Date(+localStorage.syn
  let h=userCard()+reqCard()+dataCard()+cloudCard()+`<div class="c" style="display:grid;gap:8px"><b>🔄 مزامنة بالملف (احتياطي)</b><small>من غير نت: ابعت ملف المزامنة للمشرف التاني (واتساب / بلوتوث / كابل) وهو يستلمه من هنا فيتدمج مع بياناته من غير تكرار. آخر إرسال: ${ls}</small>
  <div class="g2"><button class="p" onclick="exportSync()">📤 إرسال ملف المزامنة</button><label class="bl">📥 استلام ملف<input type="file" accept=".json,application/json" hidden onchange="imp(this.files[0]);this.value=''"></label></div></div>`;
  if(A){h+=`<div class="c" style="display:grid;gap:8px"><b>📊 تقارير</b><div class="g2"><button onclick="exSet()">📥 تصفية العمال</button><button onclick="exLog()">📥 سجل الحركات</button></div></div>
- <div class="c" style="display:grid;gap:8px"><b>🔑 الحسابات</b>${all('user').map(u=>`<div class="r"><span>${esc(u.name)} <small>${u.admin?'مدير':'مشرف'}</small></span><span class="r"><button onclick="ed('${u.id}')" style="min-height:34px">✏️</button>${u.id===me.id?'':`<button onclick="rm('${u.id}','الحساب')" style="min-height:34px">حذف</button>`}</span></div>`).join('')}
+ <div class="c" style="display:grid;gap:8px"><b>🔑 الحسابات</b>${all('user').map(u=>`<div class="r"><span>${esc(u.name)} <small>${u.admin?'مدير':'مشرف'}</small></span><span class="r"><button class="ib" title="تعديل" onclick="ed('${u.id}')">✏️</button>${u.id===me.id?'':`<button class="ib" title="حذف" onclick="rm('${u.id}','الحساب')" style="color:var(--r)">🗑️</button>`}</span></div>`).join('')}
  <div class="g3"><input id="un" data-e="addU" placeholder="الاسم"><input id="up" data-e="addU" type="password" inputmode="numeric" placeholder="رقم سري"><select id="ur"><option value="0">مشرف</option><option value="1">مدير</option></select></div><button class="d" onclick="addU()">+ إضافة حساب</button></div>
  <button onclick="wipe()" style="color:var(--r)">🗑️ مسح كل البيانات من الجهاز ده</button>`}
  return h}
 function vCfg(){return `<small style="padding:0 4px">البيانات الأساسية: الشغلانات والعمال والبنود</small>
- <div class="c" style="display:grid;gap:8px"><b>🏗️ الشغلانات</b>${all('project').map(p=>`<div class="r"><span>${esc(p.name)}</span><span class="r"><button onclick="ed('${p.id}')" style="min-height:34px">✏️</button><button onclick="rm('${p.id}','الشغلانة')" style="min-height:34px">حذف</button></span></div>`).join('')}<div class="r"><input id="np" data-e="addPrj" placeholder="اسم شغلانة جديدة"><button class="d" style="min-width:96px;white-space:nowrap" onclick="addPrj()">+ إضافة</button></div></div>
- <div class="c" style="display:grid;gap:8px"><b>🏷️ البنود</b><div class="r"><input id="nc" data-e="addCat" placeholder="بند جديد (مثال: مشروبات)"><button class="d" style="min-width:96px;white-space:nowrap" onclick="addCat()">+ إضافة</button></div><div style="display:flex;flex-wrap:wrap;gap:8px">${all('cat').map(c=>`<span style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:800">${esc(c.name)} <a onclick="ed('${c.id}')">✏️</a> <a onclick="rm('${c.id}','البند')" style="color:var(--r)">✕</a></span>`).join('')}</div></div>
+ <div class="c" style="display:grid;gap:8px"><b>🏗️ الشغلانات</b>${all('project').map(p=>`<div class="r"><span>${esc(p.name)}</span><span class="r"><button class="ib" title="تعديل" onclick="ed('${p.id}')">✏️</button><button class="ib" title="حذف" onclick="rm('${p.id}','الشغلانة')" style="color:var(--r)">🗑️</button></span></div>`).join('')}<div class="r"><input id="np" data-e="addPrj" placeholder="اسم شغلانة جديدة"><button class="d" style="min-width:96px;white-space:nowrap" onclick="addPrj()">+ إضافة</button></div></div>
+ <div class="c" style="display:grid;gap:8px"><b>🏷️ البنود</b><div class="r"><input id="nc" data-e="addCat" placeholder="بند جديد (مثال: مشروبات)"><button class="d" style="min-width:96px;white-space:nowrap" onclick="addCat()">+ إضافة</button></div><div style="display:flex;flex-wrap:wrap;gap:8px">${all('cat').map(c=>`<span class="chip">${esc(c.name)}<button class="ib" title="تعديل" onclick="ed('${c.id}')">✏️</button><button class="ib" title="حذف" onclick="rm('${c.id}','البند')" style="color:var(--r)">✕</button></span>`).join('')}</div></div>
  <div class="c" style="display:grid;gap:8px"><b>👷 العمال</b><div class="g3"><input id="wn" data-e="addW" placeholder="الاسم"><input id="wl" data-e="addW" placeholder="المهنة"><input id="wr" data-e="addW" type="number" inputmode="decimal" placeholder="اليومية"></div><button class="d" onclick="addW()">+ إضافة عامل</button>
- ${all('worker').map(w=>`<div class="r" style="${w.on?'':'opacity:.5'}"><span style="min-width:0">${esc(w.name)}<br><small>${esc(w.role)}</small></span><div class="r"><b style="font-size:12px">${w.rate}</b><button onclick="ed('${w.id}')" style="min-height:40px">✏️</button><button onclick="togW('${w.id}')" style="min-height:40px;font-size:12px">${w.on?'إيقاف':'تفعيل'}</button></div></div>`).join('')}</div>`}
+ ${all('worker').map(w=>`<div class="r"><span style="min-width:0;${w.on?'':'opacity:.5'}">${esc(w.name)}${w.on?'':' <small>(موقوف)</small>'}<br><small>${esc(w.role)}</small></span><div class="r" style="gap:6px"><b style="font-size:12px;white-space:nowrap">${w.rate} ج.م</b><button class="ib" title="تعديل" onclick="ed('${w.id}')">✏️</button><button class="ib" title="${w.on?'إيقاف (يختفي من القوائم وتفضل سجلاته)':'تفعيل'}" onclick="togW('${w.id}')" style="width:auto;min-width:58px;font-size:12px;padding:0 10px">${w.on?'إيقاف':'تفعيل'}</button><button class="ib" title="حذف نهائي" onclick="delW('${w.id}')" style="color:var(--r)">🗑️</button></div></div>`).join('')}</div>`}
 const vLog=()=>logHtml();
 function logHtml(){const f=me.admin?S.lu:me.id;
  const R=[...all('att').map(a=>({u:a.u,by:a.by,t:'يومية',x:`${D[a.wid]?.name||''} — ${a.days} يوم`,p:a.pid,v:wage(a)})),...all('exp').map(e=>({u:e.u,by:e.by,t:e.cat,x:e.splits.length?(e.mode==='SINGLE'?D[e.splits[0].w]?.name:`${e.splits.length} عمال`):'مصروف عام',p:e.pid,v:e.total}))].filter(r=>!f||r.by===f).sort((a,b)=>b.u-a.u);
  return `<div class="c" style="display:grid;gap:8px"><b>📜 سجل الحركات</b>${me.admin?`<select onchange="S.lu=this.value;render()"><option value="">كل الحسابات</option>${all('user').map(u=>`<option value="${u.id}" ${u.id===S.lu?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}<small>${R.length} حركة${R.length>50?' (آخر 50)':''}</small>
  ${R.slice(0,50).map(r=>`<div class="r" style="background:#f8fafc;border-radius:10px;padding:8px"><div><b style="font-size:12px">${esc(r.t)} — ${esc(r.x||'')}</b><br><small>${new Date(r.u).toLocaleString('ar-EG-u-nu-latn')} • ${esc(D[r.by]?.name||'')} • ${esc(D[r.p]?.name||'')}</small></div><b style="font-size:12px">${money(r.v)}</b></div>`).join('')||empty('لا توجد حركات')}</div>`}
-const addPrj=()=>{const n=val('np');if(n){mk('project',{name:n});render()}};
-const addW=()=>{const n=val('wn'),r=+$('#wr').value;if(!n||!(r>0))return toast('اكتب الاسم واليومية',1);mk('worker',{name:n,role:val('wl')||'عامل',rate:r,on:1});render()};
+const addPrj=()=>{const n=val('np');if(!n)return;if(all('project').some(p=>p.name===n))return toast('الشغلانة دي موجودة بالفعل',1);mk('project',{name:n});render();$('#np')?.focus()};
+const addW=()=>{const n=val('wn'),r=+$('#wr').value;if(!n||!(r>0))return toast('اكتب الاسم واليومية',1);if(all('worker').some(w=>w.name===n)&&!confirm('فيه عامل بنفس الاسم بالفعل. تضيفه برضه؟'))return;mk('worker',{name:n,role:val('wl')||'عامل',rate:r,on:1});render();$('#wn')?.focus()};
 const addU=()=>{const n=val('un'),p=$('#up').value;if(!n||p.length<4)return toast('اكتب الاسم ورقم سري 4 أرقام على الأقل',1);mk('user',{name:n,pin:hash(p),admin:+$('#ur').value});render()};
 const setRate=(id,v)=>{if(+v>0){upd(D[id],{rate:+v});toast('تم تحديث اليومية (الأيام القديمة ما اتغيرتش)')}};
 const togW=id=>{upd(D[id],{on:D[id].on?0:1});render()};
@@ -216,7 +219,7 @@ function edSave(id){const r=D[id],o={};for(const[k]of EF[r.t]){const v=$('#f_'+k
  if(r.t==='cat'&&o.name!==r.name){const old=r.name;all('exp').filter(e=>e.cat===old).forEach(e=>upd(e,{cat:o.name}))}
  upd(r,o);cm();render();toast('✅ تم التعديل')}
 const catName=n=>/^\p{Extended_Pictographic}/u.test(n)?n:'🏷️ '+n;
-const addCat=()=>{const n=val('nc');if(!n)return;const f=catName(n);if(all('cat').some(c=>c.name===f||c.name===n))return toast('البند موجود بالفعل',1);mk('cat',{name:f});render()};
+const addCat=()=>{const n=val('nc');if(!n)return;const f=catName(n);if(all('cat').some(c=>c.name===f||c.name===n))return toast('البند موجود بالفعل',1);mk('cat',{name:f});render();$('#nc')?.focus()};
 function ee(id){const e=D[id],C=all('cat').map(c=>c.name);if(!C.includes(e.cat))C.unshift(e.cat);
  $('#m').innerHTML=`<div class="sh" onclick="event.stopPropagation()" style="display:grid;gap:8px"><div class="r"><b class="big">✏️ تعديل الحركة</b><button onclick="cm()">✕</button></div><div class="g2"><input type="date" id="e_d" value="${e.date}"><select id="e_p">${opts(all('project'),e.pid)}</select></div><select id="e_c">${C.map(n=>`<option ${n===e.cat?'selected':''}>${esc(n)}</option>`).join('')}</select><div class="g2"><input id="e_a" type="number" inputmode="decimal" value="${e.total}"><input id="e_n" value="${esc(e.note)}" placeholder="ملاحظة"></div><small>${e.splits.length>1?'لو غيّرت المبلغ هيتوزع بالتساوي على نفس العمال':''}</small><button class="p" onclick="eeSave('${id}')">حفظ</button></div>`;showM()}
 function eeSave(id){const e=D[id],t=+$('#e_a').value;if(!(t>0))return toast('اكتب مبلغ صحيح',1);
@@ -238,15 +241,23 @@ const admins=()=>all('user').filter(u=>u.admin),rootU=()=>all('user').find(u=>u.
 const pol=()=>D.cfg_policy?.mode||'approve',mine=r=>(r.own||r.by)===me.id,SH=['worker','project','user'];
 const ownedBy=u=>Object.values(D).filter(r=>(r.t==='att'||r.t==='exp')&&!r.d&&(r.own||r.by)===u).map(r=>r.id);
 const runDel=ids=>{const rs=ids.map(i=>D[i]).filter(r=>r&&!r.d).map(tomb);if(rs.length)put(rs);return rs.length};
+const live=f=>Object.values(D).some(r=>!r.d&&f(r));
+const usedW=id=>live(r=>(r.t==='att'&&r.wid===id)||(r.t==='exp'&&r.splits.some(s=>s.w===id))),usedP=id=>live(r=>(r.t==='att'||r.t==='exp')&&r.pid===id);
+function delW(id){const w=D[id];if(!w)return;const all_=Object.values(D).filter(r=>!r.d);
+ const A=all_.filter(r=>r.t==='att'&&r.wid===id).map(r=>r.id),E=all_.filter(r=>r.t==='exp'&&r.splits.some(s=>s.w===id)),E1=E.filter(e=>e.splits.length===1).map(e=>e.id),Em=E.length-E1.length,hist=A.length+E.length;
+ if(!hist){if(!confirm(`حذف ${w.name}؟ (مضاف من غير أي سجلات)`))return}
+ else if(!confirm(`${w.name} عليه ${A.length} يومية و${E.length} حركة.\nالحذف النهائي هيمسح يومياته وسلفه${Em?` (و${Em} حركة جماعية هتفضل زي ما هي)`:''}.\nلو عاوز تخفيه من القوائم بس استخدم ⏸ إيقاف. تكمل الحذف؟`))return;
+ const ids=[id,...A,...E1];if(!gate(ids,'عامل: '+w.name+(hist?' + سجلاته':'')))return;
+ const old=ids.map(i=>({...D[i]}));runDel(ids);render();toast('🗑️ اتحذف '+w.name,0,undoer(old))}
 function gate(ids,label){const rs=ids.map(i=>D[i]).filter(r=>r&&!r.d);if(!rs.length)return 0;
- if(rs.every(r=>r.t==='cat'?me.admin:(!SH.includes(r.t)&&mine(r))))return 1;
+ if(rs.every(r=>r.t==='cat'?me.admin:r.t==='worker'?(me.admin&&!usedW(r.id)):r.t==='project'?(me.admin&&!usedP(r.id)):(!SH.includes(r.t)&&mine(r))))return 1;
  if(!me.admin){toast('مفيش صلاحية — اطلب من المدير',1);return 0}
  if(admins().length<2)return 1;
  if(pol()==='root'){if(isRoot())return 1;toast('الحذف للمدير الرئيسي بس ('+(rootU()?.name||'')+')',1);return 0}
  mk('req',{what:label,ids,st:'p'});toast('📨 اتبعت طلب حذف للمدير التاني للموافقة');render();return 0}
 const undoer=old=>({t:'تراجع',f:()=>{put(old.map(o=>({...o,u:Date.now(),by:me.id})));render()}});
 function delExp(id){const e=D[id];if(!e||!confirm('حذف الحركة دي؟'))return;if(!gate([id],'حركة: '+e.cat+' '+e.total+' ج.م'))return;const old=[{...e}];runDel([id]);render();toast('🗑️ اتحذفت',0,undoer(old))}
-function rm(id,k){const r=D[id];if(!r||!confirm(`حذف ${k}؟ الحركات القديمة هتفضل محفوظة.`))return;let ids=[id];
+function rm(id,k){const r=D[id];if(!r||!confirm(r.t==='cat'?'حذف البند ده من القائمة؟ الحركات القديمة هتفضل بإسمه.':`حذف ${k}؟ الحركات القديمة هتفضل محفوظة.`))return;let ids=[id];
  if(r.t==='user'&&ownedBy(id).length&&confirm(`تحذف كمان كل اليوميات والحركات اللي سجّلها ${r.name}؟ (موافق = تتحذف / إلغاء = تفضل محفوظة)`))ids=ids.concat(ownedBy(id));
  if(!gate(ids,k+': '+(r.name||'')+(ids.length>1?' + بياناته':'')))return;const old=ids.map(i=>({...D[i]}));runDel(ids);render();toast('🗑️ اتحذف',0,undoer(old))}
 function reqCard(){const R=all('req').filter(r=>r.st==='p');if(!R.length||!me.admin)return'';
